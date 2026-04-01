@@ -1,0 +1,49 @@
+<%- include('header', { title: 'Book Management' }) %>
+    <section class="page-header">
+        <h1>Catalog Management</h1>
+        <p>Organize, add, and manage your shop’s highlighted titles.</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+            <a class="btn-secondary" href="/add">+ Add New Book</a>
+        </div>
+    </section>
+
+    <div class="table-wrap">
+        <table class="management-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cover</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Author</th>
+                    <th>Publish Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% books.forEach((b, index) => { %>
+                    <tr>
+                        <td><%= index + 1 %></td>
+                        <% const miniCoverUrl = b.image
+                            ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? '/public' + b.image : '/public/' + b.image))
+                            : 'https://via.placeholder.com/80x100?text=No+Image'; %>
+                        <td><img class="mini-cover" src="<%= miniCoverUrl %>" alt="<%= b.title%>" /></td>
+                        <td><%= b.title %></td>
+                        <td><%= b.description %></td>
+                        <td>₹<%= b.price %></td>
+                        <td><%= b.author %></td>
+                        <td><%= b.publish_date %></td>
+                        <td class="action-cell">
+                            <form action="/cart/add/<%= b._id %>" method="POST" style="display:inline-block;">
+                                <button class="action-btn cart-btn" type="submit">🛒 Add to Cart</button>
+                            </form>
+                            <a class="action-btn edit-btn" href="/edit/<%= b.id %>">Edit</a>
+                            <a class="action-btn delete-btn" href="/delete/<%= b.id %>" onclick="return confirm('Are you sure you want to delete this book?')">Delete</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+<%- include('footer') %>

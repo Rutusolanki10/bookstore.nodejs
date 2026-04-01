@@ -1,0 +1,14 @@
+<%- include('header', { title: 'Add New Book' }) %>
+    <section class="panel">
+        <h1>Add New Book</h1>
+        <form class="form-grid" action="/add" method="POST">
+            <label>Title<input type="text" name="title" placeholder="e.g. JavaScript Modern Guide" required /></label>
+            <label>Description<textarea name="description" rows="4" placeholder="Book details" required></textarea></label>
+            <label>Cover Image URL<input type="url" name="image" placeholder="https://..." required /></label>
+            <label>Price<input type="number" min="0" step="0.01" name="price" placeholder="299" required /></label>
+            <label>Publish Date<input type="date" name="publish_date" required /></label>
+            <label>Author<input type="text" name="author" placeholder="Author name" required /></label>
+            <button type="submit" class="btn-primary">Add Book</button>
+        </form>
+    </section>
+<%- include('footer') %>

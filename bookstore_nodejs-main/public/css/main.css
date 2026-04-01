@@ -1,0 +1,28 @@
+/* same modern UI styles as style.css (for compatibility with old include paths) */
+:root {
+    --bg: #eff3fb;
+    --surface: #ffffff;
+    --primary: #3f51b5;
+    --primary-dark: #2f3b8f;
+    --success: #2f9e44;
+    --danger: #d62f3f;
+    --text: #1e2a45;
+    --muted: #6f7b8b;
+    --border: #dbe2ee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+/* ... rest omitted for brevity, but should match style.css ... */

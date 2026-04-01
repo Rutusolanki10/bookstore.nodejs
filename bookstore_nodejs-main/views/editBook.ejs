@@ -1,0 +1,15 @@
+<%- include('header', { title: 'Update Book' }) %>
+    <section class="panel">
+        <h1>Update Book</h1>
+        <form class="form-grid" action="/edit/<%= book.id %>" method="POST">
+            <label>Title<input type="text" name="title" value="<%= book.title %>" required /></label>
+            <label>Description<textarea name="description" rows="4" required><%= book.description %></textarea></label>
+            <label>Price<input type="number" step="0.01" min="0" name="price" value="<%= book.price %>"
+                    required /></label>
+            <label>Publish Date<input type="date" name="publish_date" value="<%= book.publish_date %>"
+                    required /></label>
+            <label>Author<input type="text" name="author" value="<%= book.author %>" required /></label>
+            <button type="submit" class="btn-primary">Update Book</button>
+        </form>
+    </section>
+    <%- include('footer') %>

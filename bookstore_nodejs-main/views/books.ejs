@@ -1,0 +1,38 @@
+<%- include('header', { title: 'Explore Books' }) %>
+    <section class="page-header">
+        <h1>Explore Books</h1>
+        <p>Find your next favorite book in one place.</p>
+        <a class="btn-secondary" href="/add" style="margin-top: 0.5rem;">Add New Book</a>
+    </section>
+
+    <section class="grid-books">
+        <% if (!books || books.length === 0) { %>
+            <div class="panel" style="text-align:center; padding: 2rem;">
+                <p>No books in collection yet. Add one to get started.</p>
+            </div>
+        <% } else { %>
+            <% books.forEach((b) => { %>
+                <% const coverUrl = b.image
+                    ? (b.image.startsWith('http') ? b.image : (b.image.startsWith('/') ? '/public' + b.image : '/public/' + b.image))
+                    : 'https://via.placeholder.com/300x220?text=No+Image'; %>
+                <article class="book-card">
+                    <div class="cover">
+                        <img src="<%= coverUrl %>" alt="<%= b.title %>" />
+                    </div>
+                    <div class="book-body">
+                        <h3><%= b.title %></h3>
+                        <p class="meta">by <strong><%= b.author %></strong> • <%= b.publish_date %></p>
+                        <p><%= b.description %></p>
+                        <div class="price-action">
+                            <span class="price">₹<%= b.price %></span>
+                            <div style="display:flex; gap: .5rem;">
+                                <a class="btn-primary" href="/edit/<%= b._id %>">Edit</a>
+                                <a class="btn-danger" href="/delete/<%= b._id %>" onclick="return confirm('Delete this book?')">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            <% }) %>
+        <% } %>
+    </section>
+<%- include('footer') %>
